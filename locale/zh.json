@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Android CLI",
+    "description": "在 DSH 右侧栏运行 Android Device Hub 与 Android Compose Preview，并为 Agent 添加 Android CLI 技能。"
+  }
+}
