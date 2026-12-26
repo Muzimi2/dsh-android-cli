@@ -212,6 +212,10 @@ pnpm test
 | `test/smoke-bridge.mjs` | 前缀挂载、根绝对 API / WS 改写、Desktop 自定义协议回退 | 仅 Node.js |
 | `test/smoke-sidecars.mjs` | 真实启动官方 `device-hub` 与 `compose-preview`、探测 `/api/status`、`dispose` 回收 | 已安装可用的 Android CLI |
 
+## 社区收录
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+
 ## 许可与来源
 
 - 插件代码以 Apache-2.0 许可发布，见 [`LICENSE`](LICENSE)。
