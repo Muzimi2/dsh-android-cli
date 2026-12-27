@@ -1,6 +1,6 @@
 - insert:
     - id: android-cli-plugin
-      name: '@local/dsh-android-cli'
+      name: 'dsh-android-cli'
       config:
         autoStart: true
         cliPath: ''

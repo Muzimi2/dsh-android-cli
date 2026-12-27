@@ -1,16 +1,16 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-android-cli',
+  id: 'dsh-android-cli',
   factory(require) {
     const React = require('react')
     const h = React.createElement
     const { useCallback, useEffect, useRef, useState } = React
 
-    const PLUGIN_ID = '@local/dsh-android-cli'
+    const PLUGIN_ID = 'dsh-android-cli'
     const NS = 'androidCli'
     const API_BASE = '/api/plugins/android'
     // Included in the iframe URL so a client HMR update replaces a mounted
     // sidecar document instead of keeping an older injected bridge alive.
-    const UI_REV = '0.1.0'
+    const UI_REV = '0.2.0'
 
     const EN = {
       'deviceHub.title': 'Android Device Hub',

@@ -1,6 +1,6 @@
 # Android CLI for DeepSeek Harness
 
-把官方 Android CLI 的 **Device Hub**、**Compose Preview** 和 **Agent Skills** 接入 DeepSeek Harness（DSH）右侧栏的本地插件。
+把官方 Android CLI 的 **Device Hub**、**Compose Preview** 和 **Agent Skills** 接入 DeepSeek Harness（DSH）右侧栏的开源插件。npm 包：[`dsh-android-cli`](https://www.npmjs.com/package/dsh-android-cli)。
 
 > 社区移植项目，非 Google 或 DeepSeek 官方项目。本插件不捆绑 Google 的二进制文件，只调用你本机安装的官方 Android CLI。
 
@@ -31,7 +31,7 @@
 
 | 项目 | 要求 |
 | --- | --- |
-| DSH | `^0.3.0-rc.5`，通过 DSH Web 或 DSH Desktop 使用右侧面板。 |
+| DSH | `^0.4.0-rc.1`，通过 DSH Web 或 DSH Desktop 使用右侧面板。当前 `0.2.0` 已在 `0.4.0-rc.1` 上验证。 |
 | 官方 Android CLI | 已安装且支持 `android sidecar run`。需要更新时面板会提示运行 `android update`。 |
 | adb | 做设备与 UI 自动化时需要；不参与 sidecar 启动，插件会把找到的路径注入给 Agent。 |
 | 浏览器 / WebView | Device Hub 的 Mirror 需要安全上下文和 WebCodecs `VideoDecoder`，建议使用较新的 Chromium 内核；Compose Preview 不依赖 WebCodecs。 |
@@ -40,13 +40,13 @@
 ## 安装与使用
 
 1. **安装官方 Android CLI**：按 [官方指南](https://developer.android.com/tools/agents/android-cli) 安装，确认 `android --version` 可用。即使当前 `PATH` 尚未刷新，插件也会检查安装器的默认目录；装在其它位置时可在插件配置中填写 `cliPath`。
-2. **安装并启用插件**：从 GitHub 安装到目标 profile（将 `web` 换成实际 profile 名，例如 `desktop`）：
+2. **安装并启用插件**：先确认终端里的 `dsh --version` 是 `0.4.0-rc.1` 或更高版本，然后从 npm 安装到目标 profile（将 `web` 换成实际 profile 名，例如 `desktop`）：
 
    ```bash
-   dsh plugin --profile web add github:Muzimi2/dsh-android-cli
+   dsh plugin --profile web add dsh-android-cli
    ```
 
-   然后在 DSH 的 **Plugins** 中确认 **Android CLI** 已启用。本地开发也可以用 **Plugins → Add plugin** 直接选择本目录（`项目/dsh-android-cli`）。本包是本地私有 bundle（`private: true`），不发布到 npm。
+   然后在 DSH 的 **Plugins** 中确认 **Android CLI** 已启用。也可以直接安装 GitHub 源码：`dsh plugin --profile web add github:Muzimi2/dsh-android-cli`；本地开发还可以用 **Plugins → Add plugin** 选择本目录（`项目/dsh-android-cli`）。推荐 npm 安装，便于后续在插件中心更新。
 3. **打开面板**：新建或打开一个对话，右侧栏的 Guide 中会出现 **Android Device Hub** 与 **Android Compose Preview** 两个入口；也可以点击对话标题旁的两个 Android 图标一键打开或收起对应面板。Compose Preview 需要活动对话提供的 `sessionId`。
 4. **交给 Agent**：直接描述目标即可，例如“列出当前连接的设备并镜像屏幕”或“渲染刚才改动的 Compose 页面预览”。Agent 会从注入的上下文取得路径、端口和会话信息，通常不需要手动指定。
 
@@ -54,7 +54,7 @@
 
 ## 配置
 
-Loader row id 为 `android-cli-plugin`，包名为 `@local/dsh-android-cli`。在 DSH 的插件设置中可修改以下配置：
+Loader row id 为 `android-cli-plugin`，包名为 `dsh-android-cli`。在 DSH 的插件设置中可修改以下配置：
 
 | 配置项 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ Loader row id 为 `android-cli-plugin`，包名为 `@local/dsh-android-cli`。�
 ```yaml
 - insert:
     - id: android-cli-plugin
-      name: '@local/dsh-android-cli'
+      name: 'dsh-android-cli'
       config:
         autoStart: true
         cliPath: ''
@@ -86,7 +86,7 @@ DSH 页面（Web / Desktop）
   └─ 右侧栏 iframe ── 同源代理 /api/plugins/android/<sidecar>/*
                             │
                             ▼
-                  @local/dsh-android-cli（Host）
+                  dsh-android-cli（Host）
                     ├─ SidecarManager：启动、探测、回收
                     ├─ proxy.js：HTTP / WebSocket 同源转发
                     └─ bridge.js：iframe 内 URL 适配
